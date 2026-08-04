@@ -1,9 +1,9 @@
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const seededResume = {
   schemaVersion: SCHEMA_VERSION,
   name: 'Product Designer Resume',
-  template: 'Editorial',
+  template: 'modern-professional', themeVersion: 1,
   personal: {
     firstName: 'Olivia', lastName: 'Bennett', title: 'Senior Product Designer',
     email: 'olivia.bennett@example.com', phone: '(415) 555-0182', location: 'San Francisco, CA',
@@ -18,6 +18,31 @@ export const seededResume = {
   projects: [], certifications: [], languages: [], awards: [], custom: [],
   design: { color: '#5146d8', font: 'Inter', spacing: 'Comfortable', paper: 'A4' },
 };
+
+export function migrateResume(input) {
+  if (!input || typeof input !== 'object') return JSON.parse(JSON.stringify(seededResume));
+  const value = { ...JSON.parse(JSON.stringify(seededResume)), ...input };
+  value.personal = { ...seededResume.personal, ...(input.personal || {}) };
+  value.design = { ...seededResume.design, ...(input.design || {}) };
+  value.experience = Array.isArray(input.experience) ? input.experience.filter(x => x && typeof x === 'object').map((x,index) => ({ id:String(x.id || `exp-${index}`), role:String(x.role || ''), company:String(x.company || ''), location:String(x.location || ''), start:String(x.start || ''), end:String(x.end || ''), bullets:String(x.bullets || '') })) : [];
+  value.education = Array.isArray(input.education) ? input.education.filter(x => x && typeof x === 'object').map((x,index) => ({ id:String(x.id || `edu-${index}`), degree:String(x.degree || ''), school:String(x.school || ''), start:String(x.start || ''), end:String(x.end || '') })) : [];
+  value.skills = Array.isArray(input.skills) ? input.skills.filter(x => typeof x === 'string') : [];
+  value.summary = typeof input.summary === 'string' ? input.summary : '';
+  value.name = typeof input.name === 'string' ? input.name : seededResume.name;
+  const legacy = { Editorial:'modern-professional', Cobalt:'modern-professional', Linear:'ats-classic', Executive:'executive-impact', Contour:'modern-tech', Graduate:'fresher-launch' };
+  value.template = legacy[value.template] || value.template || 'modern-professional';
+  value.themeVersion = Number(value.themeVersion) || 1;
+  value.schemaVersion = SCHEMA_VERSION;
+  return value;
+}
+
+export function validateResume(value) {
+  const errors = [];
+  if (!value?.personal?.email?.includes('@')) errors.push({ section:'personal', field:'email', message:'Add a valid email address.' });
+  if (!value?.personal?.firstName?.trim()) errors.push({ section:'personal', field:'firstName', message:'Add your name.' });
+  if (!Array.isArray(value?.experience)) errors.push({ section:'experience', field:'experience', message:'Experience data is invalid.' });
+  return { valid: errors.length === 0, errors };
+}
 
 export const sectionMeta = [
   ['personal', 'Personal information'], ['summary', 'Professional summary'], ['experience', 'Work experience'],
