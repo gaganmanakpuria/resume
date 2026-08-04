@@ -1,13 +1,1 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+*{box-sizing:border-box}html{font-size:16px}body{margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f6f2;color:#17213b;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a9a4f5;outline-offset:2px}button:disabled{cursor:not-allowed}::selection{background:#dcd9ff}@media print{body{background:white}.progress-header,.review-intro,.metrics,.review-grid>section,.export-panel>h2,.export-panel>label,.export-panel>button,.export-note,.export-success{display:none!important}.review-grid{display:block!important}.export-panel{border:0!important;box-shadow:none!important}.final-preview{padding:0!important}.resume-paper{box-shadow:none!important;transform:none!important;width:210mm!important;min-height:297mm!important}}
