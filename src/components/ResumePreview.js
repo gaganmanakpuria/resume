@@ -1,6 +1,8 @@
+import { getTheme } from '../data/themeRegistry';
 export default function ResumePreview({ resume, compact=false }) {
-  const p=resume.personal;
-  return <div className={`resume-paper ${compact?'compact':''}`} style={{'--accent':resume.design.color}} aria-label="Live resume preview">
+  const p=resume.personal; const theme=getTheme(resume.template,resume.themeVersion);
+  const style={'--accent':theme.colors.accent,'--paper-font':theme.fonts.body,'--heading-font':theme.fonts.heading,'--paper-margin':theme.margins,'--section-gap':theme.spacing.section};
+  return <div className={`resume-paper theme-${theme.id} ${compact?'compact':''}`} data-theme-version={theme.version} data-paper={resume.design.paper} style={style} aria-label="Live resume preview">
     <div className="paper-head"><div><h1>{p.firstName} {p.lastName}</h1><h2>{p.title}</h2></div><div className="contact"><span>{p.email}</span><span>{p.phone}</span><span>{p.location}</span></div></div>
     <section><h3>PROFILE</h3><p>{resume.summary}</p></section>
     <section><h3>EXPERIENCE</h3>{resume.experience.map(x=><article key={x.id}><div className="job-head"><strong>{x.role}</strong><span>{x.start} — {x.end}</span></div><div className="company">{x.company} · {x.location}</div><ul>{x.bullets.split('\n').map((b,i)=><li key={i}>{b}</li>)}</ul></article>)}</section>
