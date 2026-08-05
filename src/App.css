@@ -12,3 +12,13 @@
 :root[data-appearance="dark"]{--navy:#eef0f7;--muted:#aeb4c4;--panel:#171b27;--line:#303647;--shadow:0 12px 35px rgba(0,0,0,.28)}:root[data-appearance="dark"] body{background:#10131b}:root[data-appearance="dark"] .progress-header,:root[data-appearance="dark"] .editor-top,:root[data-appearance="dark"] .form-panel,:root[data-appearance="dark"] .section-sidebar{background:#171b27}:root[data-appearance="dark"] input,:root[data-appearance="dark"] select,:root[data-appearance="dark"] textarea{background:#111520!important;color:#eef0f7!important;border-color:#3a4154!important}:root[data-appearance="dark"] .resume-paper{color:#273044;background:#fff}:root[data-appearance="dark"] .resume-paper input{color:initial}
 @media(prefers-color-scheme:dark){:root[data-appearance="system"]{--navy:#eef0f7;--muted:#aeb4c4;--panel:#171b27;--line:#303647;--shadow:0 12px 35px rgba(0,0,0,.28)}:root[data-appearance="system"] body{background:#10131b}:root[data-appearance="system"] .progress-header,:root[data-appearance="system"] .editor-top,:root[data-appearance="system"] .form-panel,:root[data-appearance="system"] .section-sidebar{background:#171b27}:root[data-appearance="system"] input,:root[data-appearance="system"] select,:root[data-appearance="system"] textarea{background:#111520;color:#eef0f7}}
 @media(max-width:700px){.recommendations{grid-template-columns:1fr}.template-heading{gap:12px}.ats-toggle{white-space:nowrap}}
+
+.save-alert button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:5px;margin-left:7px;padding:4px 7px}.gap{background:#fff0ee!important;color:#9b382d!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8d86ec;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+ @page{margin:0;size:auto}.progress-header,.review-intro,.metrics,.review-grid>section,.export-panel>h2,.export-panel>label,.export-panel>.export,.export-note,.export-success{display:none!important}
+ body,.app,.review-page,.review-grid,.export-panel,.final-preview{background:#fff!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important;border:0!important;box-shadow:none!important}
+ .review-grid,.export-panel{display:block!important}.final-preview .resume-paper{width:210mm!important;min-height:297mm!important;aspect-ratio:auto!important;box-shadow:none!important;font-size:10pt!important;break-after:auto}.resume-paper footer{display:none}
+ .resume-paper[data-paper="US Letter"]{width:8.5in!important;min-height:11in!important}
+}

@@ -1,7 +1,10 @@
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
+
+const stableId = (prefix, index, value) => String(value || `${prefix}-${index + 1}`);
 
 export const seededResume = {
   schemaVersion: SCHEMA_VERSION,
+  revision: 1,
   name: 'Product Designer Resume',
   template: 'modern-professional', themeVersion: 1,
   personal: {
@@ -24,14 +27,15 @@ export function migrateResume(input) {
   const value = { ...JSON.parse(JSON.stringify(seededResume)), ...input };
   value.personal = { ...seededResume.personal, ...(input.personal || {}) };
   value.design = { ...seededResume.design, ...(input.design || {}) };
-  value.experience = Array.isArray(input.experience) ? input.experience.filter(x => x && typeof x === 'object').map((x,index) => ({ id:String(x.id || `exp-${index}`), role:String(x.role || ''), company:String(x.company || ''), location:String(x.location || ''), start:String(x.start || ''), end:String(x.end || ''), bullets:String(x.bullets || '') })) : [];
-  value.education = Array.isArray(input.education) ? input.education.filter(x => x && typeof x === 'object').map((x,index) => ({ id:String(x.id || `edu-${index}`), degree:String(x.degree || ''), school:String(x.school || ''), start:String(x.start || ''), end:String(x.end || '') })) : [];
+  value.experience = Array.isArray(input.experience) ? input.experience.filter(x => x && typeof x === 'object').map((x,index) => ({ ...x, id:stableId('exp',index,x.id), role:String(x.role || ''), company:String(x.company || ''), location:String(x.location || ''), start:String(x.start || ''), end:String(x.end || ''), bullets:String(x.bullets || '') })) : [];
+  value.education = Array.isArray(input.education) ? input.education.filter(x => x && typeof x === 'object').map((x,index) => ({ ...x, id:stableId('edu',index,x.id), degree:String(x.degree || ''), school:String(x.school || ''), start:String(x.start || ''), end:String(x.end || '') })) : [];
   value.skills = Array.isArray(input.skills) ? input.skills.filter(x => typeof x === 'string') : [];
   value.summary = typeof input.summary === 'string' ? input.summary : '';
   value.name = typeof input.name === 'string' ? input.name : seededResume.name;
   const legacy = { Editorial:'modern-professional', Cobalt:'modern-professional', Linear:'ats-classic', Executive:'executive-impact', Contour:'modern-tech', Graduate:'fresher-launch' };
   value.template = legacy[value.template] || value.template || 'modern-professional';
   value.themeVersion = Number(value.themeVersion) || 1;
+  value.revision = Math.max(1, Number(value.revision) || 1);
   value.schemaVersion = SCHEMA_VERSION;
   return value;
 }
