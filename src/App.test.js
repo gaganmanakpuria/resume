@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App, { STEP_KEY, STORAGE_KEY } from './App';
 import { seededResume } from './data/resumeSchema';
 
@@ -55,4 +55,19 @@ test('edits experience and updates the live preview', () => {
   const title = screen.getAllByDisplayValue('Senior Product Designer')[0];
   fireEvent.change(title, { target: { value: 'Design Lead' } });
   expect(screen.getByLabelText(/live resume preview/i)).toHaveTextContent('Design Lead');
+});
+
+test('debounces acknowledged edits and restores them after refresh', () => {
+  jest.useFakeTimers();
+  const { unmount } = render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: /start building/i }));
+  const title = screen.getAllByDisplayValue('Senior Product Designer')[0];
+  fireEvent.change(title, { target: { value: 'Principal Designer' } });
+  expect(screen.getByText(/saving/i)).toBeInTheDocument();
+  act(() => jest.advanceTimersByTime(350));
+  expect(screen.getByText(/saved locally/i)).toBeInTheDocument();
+  unmount();
+  render(<App />);
+  expect(screen.getAllByDisplayValue('Principal Designer')[0]).toBeInTheDocument();
+  jest.useRealTimers();
 });

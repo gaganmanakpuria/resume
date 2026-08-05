@@ -27,8 +27,15 @@ test('validation and recommendations are deterministic', () => {
 test('migration normalizes malformed nested entries before rendering', () => {
   const migrated = migrateResume({ personal:null, experience:[null, { role:12, bullets:null }], education:'invalid', skills:[null, 'React'], summary:42 });
   expect(migrated.personal.firstName).toBe(seededResume.personal.firstName);
-  expect(migrated.experience).toEqual([{ id:'exp-0', role:'12', company:'', location:'', start:'', end:'', bullets:'' }]);
+  expect(migrated.experience).toEqual([{ id:'exp-1', role:'12', company:'', location:'', start:'', end:'', bullets:'' }]);
   expect(migrated.education).toEqual([]);
   expect(migrated.skills).toEqual(['React']);
   expect(migrated.summary).toBe('');
+});
+
+test('migration preserves unknown future fields while safely normalizing known fields', () => {
+  const migrated = migrateResume({ ...seededResume, futureMetadata:{ source:'import' }, experience:[{ id:'stable', role:'Lead', privateNote:'keep' }] });
+  expect(migrated.futureMetadata).toEqual({ source:'import' });
+  expect(migrated.experience[0]).toMatchObject({ id:'stable', role:'Lead', privateNote:'keep' });
+  expect(migrated.schemaVersion).toBeGreaterThan(2);
 });

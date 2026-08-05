@@ -30,4 +30,10 @@ npm test -- --watchAll=false
 npm run build
 ```
 
-Draft data is stored in the browser under `resume-studio-draft-v1`. Clear local storage to restore the seeded example.
+Draft data is stored in the browser under `resume-studio-draft-v2`. Clear local storage to restore the seeded example.
+
+## Release limitations
+
+PDF creation uses the browser print dialog rather than a PDF generation service. Output remains selectable text, but the browser controls the final filename, margins, headers, link annotations, and pagination; users must verify the print preview before saving. There is no cloud sync, authentication, account deletion, or server-side recovery. Projects, certifications, languages, awards, and custom sections are shown as unavailable rather than pretending to save content that cannot yet be rendered.
+
+Drafts and pending offline edits are stored only in this browser under `resume-studio-draft-v2` and `resume-studio-pending`. A pre-migration or corrupt-data backup is retained under `resume-studio-draft-backup` for manual recovery.
